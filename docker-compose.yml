@@ -1,0 +1,27 @@
+services:
+  web:
+    build: ./src           
+    ports:
+      - "5000:5000"          
+    environment:
+      - DB_HOST=db           
+      - DB_USER=usuario
+      - DB_PASSWORD=mipassword
+      - DB_NAME=holamundo_db
+    depends_on:
+      - db                  
+
+  db:
+    image: mysql:8.0        
+    ports:
+      - "3306:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=rootpassword
+      - MYSQL_DATABASE=holamundo_db
+      - MYSQL_USER=usuario
+      - MYSQL_PASSWORD=mipassword
+    volumes:
+      - db_data:/var/lib/mysql 
+
+volumes:
+  db_data:
